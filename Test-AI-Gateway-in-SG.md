@@ -1,3 +1,5 @@
+# New Gateway
+
 In AI Gateway page, click the "New AI Gateway" button.
 
 <img width="891" height="270" alt="image" src="https://github.com/user-attachments/assets/4862efda-ca1e-4713-8557-b97017600b58" />
@@ -26,4 +28,97 @@ Select Self-managed docker
 <img width="1087" height="174" alt="image" src="https://github.com/user-attachments/assets/0643fc2f-3042-4611-84cb-173f8f188e44" />
 
 ***
+
+Testing with apikey
+
+```
+curl -X POST --insecure "https://localhost:8443/openai/managed/chat/completions" \
+     --no-progress-meter --fail-with-body  \
+     -H "Accept: application/json" \
+     -H "Content-Type: application/json" \
+     --json '{
+       "messages": [
+         {
+           "role": "user",
+           "content": "Say this is a test!"
+         }
+       ],
+       "model": "gpt-5.4-nano"
+     }'
+     
+```
+
+Received response
+```
+{
+  "id": "chatcmpl-EKCFvrZVtnedb5kibjg7e9nUZZvND",
+  "object": "chat.completion",
+  "created": 1788482379,
+  "model": "gpt-5.4-nano-2026-03-17",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "Say this is a test!",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 12,
+    "completion_tokens": 9,
+    "total_tokens": 21,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}
+```
+
+***
+
+# Create Auth strategy
+
+<img width="1523" height="1168" alt="image" src="https://github.com/user-attachments/assets/312df6f5-2766-47e0-8319-8dfa6a02c373" />
+
+***
+
+# Create new consumer with key
+
+<img width="937" height="658" alt="image" src="https://github.com/user-attachments/assets/58a14686-0278-4d5c-bc48-901629929b32" />
+
+<img width="893" height="410" alt="image" src="https://github.com/user-attachments/assets/2f961736-80d3-4c78-92a4-95870abdec35" />
+
+# Add into consumer group
+
+<img width="830" height="560" alt="image" src="https://github.com/user-attachments/assets/a61baa98-aaf4-4668-9c45-32743f122f0b" />
+
+***
+
+# Enable access to the model
+
+<img width="1015" height="541" alt="image" src="https://github.com/user-attachments/assets/63b96bb0-a547-423d-961b-ee0b28f45629" />
+
+***
+
+# Make sure dataplane in sync
+
+<img width="1015" height="336" alt="image" src="https://github.com/user-attachments/assets/525f1be5-6628-4d6a-a6dd-8914e79ccd69" />
+
+
+
+
+
 

@@ -117,6 +117,92 @@ Received response
 
 <img width="1015" height="336" alt="image" src="https://github.com/user-attachments/assets/525f1be5-6628-4d6a-a6dd-8914e79ccd69" />
 
+***
+
+# Test with apikey header
+
+```
+curl -X POST --insecure "https://localhost:8443/openai/managed/chat/completions" \
+     --no-progress-meter --fail-with-body  \
+     -H "Accept: application/json" \
+          -H "apikey: 12345" \
+     -H "Content-Type: application/json" \
+     --json '{
+       "messages": [
+         {
+           "role": "user",
+           "content": "Say this is a test!"
+         }
+       ],
+       "model": "gpt-5.4-nano"
+     }'
+     
+```
+
+Error output
+
+```
+{
+  "message":"You cannot consume this service",
+  "request_id":"55d32c547e7025189d5ab030905bf27e"
+curl: (22) The requested URL returned error: 403
+}
+
+```
+
+# Test with apikey query string
+
+```
+curl -X POST --insecure "https://localhost:8443/openai/managed/chat/completions?apikey=12345" \
+     --no-progress-meter --fail-with-body  \
+     -H "Accept: application/json" \
+     -H "Content-Type: application/json" \
+     --json '{
+       "messages": [
+         {
+           "role": "user",
+           "content": "Say this is a test!"
+         }
+       ],
+       "model": "gpt-5.4-nano"
+     }'
+     
+```
+
+Same error
+
+```
+{
+  "message":"You cannot consume this service",
+  "request_id":"3ca5605cea417b77a8607e52a32aed12"
+curl: (22) The requested URL returned error: 403
+}
+```
+
+***
+
+# Testing with no ACL, just apikey, received 401 error
+
+```
+curl -X POST --insecure "https://localhost:8443/openai/managed/chat/completions?apikey=12345" \
+     --no-progress-meter --fail-with-body  \
+     -H "Accept: application/json" \
+     -H "Content-Type: application/json" \
+     --json '{
+       "messages": [
+         {
+           "role": "user",
+           "content": "Say this is a test!"
+         }
+       ],
+       "model": "gpt-5.4-nano"
+     }'
+
+curl: (22) The requested URL returned error: 401
+{"message":"Unauthorized"}%
+
+```
+
 
 
 

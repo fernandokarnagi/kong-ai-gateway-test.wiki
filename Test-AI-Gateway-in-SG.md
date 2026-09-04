@@ -25,4 +25,5 @@ Select Self-managed docker
 <img width="1538" height="613" alt="image" src="https://github.com/user-attachments/assets/0ce283b0-0082-4380-a25c-2d3b9523a655" />
 <img width="1087" height="174" alt="image" src="https://github.com/user-attachments/assets/0643fc2f-3042-4611-84cb-173f8f188e44" />
 
+***
 
